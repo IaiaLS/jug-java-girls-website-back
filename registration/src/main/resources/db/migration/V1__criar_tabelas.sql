@@ -1,0 +1,8 @@
+CREATE TABLE member (
+	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  	name VARCHAR(100) NOT NULL,
+    lastname VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
