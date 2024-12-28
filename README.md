@@ -3,12 +3,17 @@
 Este projeto é uma API simples para gerenciar membros do JavaGirlsJug. Siga as instruções abaixo para rodar o projeto localmente utilizando Maven e Docker.
 
 ## Passos para rodar o projeto
+##### Antes de tudo, é premissa ter as ferramentas básicas já instaladas na máquina para que o projeto rode com sucesso:
+
+a) Maven
+
+b) Docker desktop
 
 ### 1. Clonando o repositório
 Clone o repositório para sua máquina local
 
 ### 2. Crie o .jar
-Após clonar o projeto, entre no diretório do projeto e execute o comando para gerar o arquivo .jar:
+Após clonar o projeto, entre no diretório do projeto (..\website-back\registration) e execute o comando para gerar o arquivo .jar:
 
 ```bash
 mvn clean install
@@ -18,18 +23,10 @@ O arquivo .jar será gerado dentro da pasta target.
 
 ### 3. Suba o Docker
 
-a) Gerar a imagem pela primeira vez
-Se for a primeira vez rodando o projeto, utilize o seguinte comando para gerar a imagem:
+a) Utilize o seguinte comando para gerar a imagem e subir o container:
 
 ```bash
-docker-compose up --build
-```
-
-b) Rodar a imagem após a construção
-Para rodar a imagem já criada, utilize:
-
-```bash
-docker-compose up
+docker-compose up --build -d
 ```
 
 A aplicação estará rodando na URL http://localhost:8080.
