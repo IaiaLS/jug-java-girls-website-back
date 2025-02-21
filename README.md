@@ -16,7 +16,6 @@ Clone o repositório para sua máquina local
 Após clonar o projeto, entre no diretório do projeto (..\website-back\registration) e execute o comando para gerar o arquivo .jar:
 
 ```bash
-cd registration
 mvn clean install
 ```
 
