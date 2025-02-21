@@ -13,7 +13,7 @@ b) Docker desktop
 Clone o repositório para sua máquina local
 
 ### 2. Crie o .jar
-Após clonar o projeto, entre no diretório do projeto (..\website-back\registration) e execute o comando para gerar o arquivo .jar:
+Após clonar o projeto,  entre no diretório do projeto (..\website-back\registration) e execute o comando para gerar o arquivo .jar:
 
 ```bash
 mvn clean install
