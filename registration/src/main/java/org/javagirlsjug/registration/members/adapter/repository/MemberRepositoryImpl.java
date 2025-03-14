@@ -23,9 +23,9 @@ public class MemberRepositoryImpl implements MemberRepository {
     @Override
     public Member save(Member member) {
         String sql = """
-            INSERT INTO member (name, lastname, email, phone, created_at)
-            VALUES (?, ?, ?, ?, ?)
-            RETURNING id, name, lastname, email, phone, created_at
+            INSERT INTO member (name, lastname, email, phone, gender, created_at)
+            VALUES (?, ?, ?, ?, ? ,? )
+            RETURNING id, name, lastname, email, phone, gender, created_at
         """;
 
         Member savedEntity = jdbcTemplate.queryForObject(sql, (rs, rowNum) ->
@@ -35,6 +35,7 @@ public class MemberRepositoryImpl implements MemberRepository {
                                 rs.getString("lastname"),
                                 rs.getString("email"),
                                 rs.getString("phone"),
+                                rs.getString("gender"),
                                 rs.getTimestamp("created_at").toLocalDateTime()
                         ),
                 member.getName(), member.getLastname(), member.getEmail(), member.getPhone(), Timestamp.valueOf(LocalDateTime.now())
@@ -44,7 +45,7 @@ public class MemberRepositoryImpl implements MemberRepository {
 
     @Override
     public Member findByEmail(String email) {
-        String sql = "SELECT id, name, lastname, email, phone, created_at FROM member WHERE email = ?";
+        String sql = "SELECT id, name, lastname, email, phone, gender, created_at FROM member WHERE email = ?";
         var members = jdbcTemplate.query(sql, (ResultSet rs, int rowNum) ->
                 new Member(
                         rs.getObject("id", UUID.class),
@@ -52,6 +53,7 @@ public class MemberRepositoryImpl implements MemberRepository {
                         rs.getString("lastname"),
                         rs.getString("email"),
                         rs.getString("phone"),
+                        rs.getString("gender"),
                         rs.getTimestamp("created_at").toLocalDateTime()
                 ), email);
         if (members.isEmpty()) {
@@ -62,7 +64,7 @@ public class MemberRepositoryImpl implements MemberRepository {
 
     @Override
     public Member findById(UUID id) {
-        String sql = "SELECT id, name, lastname, email, phone, created_at FROM member WHERE id = ?";
+        String sql = "SELECT id, name, lastname, email, phone, gender, created_at FROM member WHERE id = ?";
         var members = jdbcTemplate.query(sql, (ResultSet rs, int rowNum) ->
                 new Member(
                         rs.getObject("id", UUID.class),
@@ -70,6 +72,7 @@ public class MemberRepositoryImpl implements MemberRepository {
                         rs.getString("lastname"),
                         rs.getString("email"),
                         rs.getString("phone"),
+                        rs.getString("gender"),
                         rs.getTimestamp("created_at").toLocalDateTime()
                 ), id);
         if (members.isEmpty()) {
@@ -80,7 +83,7 @@ public class MemberRepositoryImpl implements MemberRepository {
 
     @Override
     public Member update(Member member) {
-        String sql = "UPDATE member SET name = ?, lastname = ?, email = ?, phone = ? WHERE id = ? RETURNING id, name, lastname, email, phone, created_at";
+        String sql = "UPDATE member SET name = ?, lastname = ?, email = ?, phone = ?, gender = ? WHERE id = ? RETURNING id, name, lastname, email, phone, gender, created_at";
         Member updatedEntity = jdbcTemplate.queryForObject(sql,
                 (ResultSet rs, int rowNum) ->
                         new Member(
@@ -89,12 +92,14 @@ public class MemberRepositoryImpl implements MemberRepository {
                                 rs.getString("lastname"),
                                 rs.getString("email"),
                                 rs.getString("phone"),
+                                rs.getString("gender"),
                                 rs.getTimestamp("created_at").toLocalDateTime()
                         ),
                 member.getName(),
                 member.getLastname(),
                 member.getEmail(),
                 member.getPhone(),
+                member.getGender(),
                 member.getId()
         );
         return updatedEntity;
@@ -108,7 +113,7 @@ public class MemberRepositoryImpl implements MemberRepository {
 
     @Override
     public List<Member> findAll() {
-        String sql = "SELECT id, name, lastname, email, phone, created_at FROM member";
+        String sql = "SELECT id, name, lastname, email, phone, gender, created_at FROM member";
         var members = jdbcTemplate.query(sql, (ResultSet rs, int rowNum) ->
                 new Member(
                         rs.getObject("id", UUID.class),
@@ -116,6 +121,7 @@ public class MemberRepositoryImpl implements MemberRepository {
                         rs.getString("lastname"),
                         rs.getString("email"),
                         rs.getString("phone"),
+                        rs.getString("gender"),
                         rs.getTimestamp("created_at").toLocalDateTime()
                 )
         );
