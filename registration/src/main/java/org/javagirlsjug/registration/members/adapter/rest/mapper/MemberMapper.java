@@ -15,8 +15,7 @@ public final class MemberMapper {
             request.getName(),
             request.getLastname(),
             request.getEmail(),
-            request.getPhone(),
-            request.getGender()
+            request.getPhone()
         );
     }
 
@@ -27,8 +26,7 @@ public final class MemberMapper {
         return new Member(
             request.getName(),
             request.getLastname(),
-            request.getPhone(),
-            request.getGender()
+            request.getPhone()
         );
     }
 
@@ -42,7 +40,6 @@ public final class MemberMapper {
             member.getLastname(),
             member.getEmail(),
             member.getPhone(),
-            member.getGender(),
             member.getCreatedAt()
         );
     }

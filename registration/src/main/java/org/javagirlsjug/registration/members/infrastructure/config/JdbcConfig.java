@@ -1,6 +1,5 @@
 package org.javagirlsjug.registration.members.infrastructure.config;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -11,22 +10,14 @@ import com.zaxxer.hikari.HikariDataSource;
 @Configuration
 public class JdbcConfig {
 
-    @Value("${spring.datasource.url}")
-    private String dbUrl;
-
-    @Value("${spring.datasource.username}")
-    private String dbUsername;
-
-    @Value("${spring.datasource.password}")
-    private String dbPassword;
-
     @Bean
     public HikariDataSource dataSource() {
-        HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl(dbUrl);
-        dataSource.setUsername(dbUsername);
-        dataSource.setPassword(dbPassword);
-        return dataSource;
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl("jdbc:postgresql://db:5432/javagirlsjug");
+        config.setUsername("postgres");
+        config.setPassword("postgres");
+        config.setDriverClassName("org.postgresql.Driver");
+        return new HikariDataSource(config);
     }
 
     @Bean
