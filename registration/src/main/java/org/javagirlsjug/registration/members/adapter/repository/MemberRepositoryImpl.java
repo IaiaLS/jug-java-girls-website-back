@@ -38,12 +38,7 @@ public class MemberRepositoryImpl implements MemberRepository {
                                 rs.getString("gender"),
                                 rs.getTimestamp("created_at").toLocalDateTime()
                         ),
-                member.getName(),
-                member.getLastname(),
-                member.getEmail(),
-                member.getPhone(),
-                member.getGender(),
-                Timestamp.valueOf(LocalDateTime.now())
+                member.getName(), member.getLastname(), member.getEmail(), member.getPhone(), Timestamp.valueOf(LocalDateTime.now())
         );
         return savedEntity;
     }
