@@ -10,30 +10,34 @@ public class Member {
     private String lastname;
     private String email;
     private String phone;
+    private String gender;
     private LocalDateTime createdAt;
 
     public Member() {
     }
 
-    public Member(String name, String lastname, String email, String phone) {
+    public Member(String name, String lastname, String email, String phone, String gender) {
         this.name = name;
         this.lastname = lastname;
         this.email = email;
         this.phone = phone;
+        this.gender = gender;
     }
 
-    public Member(String name, String lastname, String phone) {
+    public Member(String name, String lastname, String phone, String gender) {
         this.name = name;
         this.lastname = lastname;
         this.phone = phone;
+        this.gender = gender;
     }
 
-    public Member(UUID id, String name, String lastname, String email, String phone, LocalDateTime createdAt) {
+    public Member(UUID id, String name, String lastname, String email, String phone, String gender, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.lastname = lastname;
         this.email = email;
         this.phone = phone;
+        this.gender = gender;
         this.createdAt = createdAt;
     }
 
@@ -76,6 +80,10 @@ public class Member {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+
+        public String getGender() { return gender; }
+
+    public void setGender(String gender) { this.gender = gender; }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
