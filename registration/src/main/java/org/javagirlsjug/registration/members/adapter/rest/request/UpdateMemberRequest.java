@@ -7,21 +7,24 @@ public class UpdateMemberRequest {
     private String lastname;
     private String email;
     private String phone;
+    private String gender;
 
     public UpdateMemberRequest() {
     }
 
-    public UpdateMemberRequest(String name, String lastname, String email, String phone) {
+    public UpdateMemberRequest(String name, String lastname, String email, String phone, String gender) {
         this.name = name;
         this.lastname = lastname;
         this.email = email;
         this.phone = phone;
+        this.gender = gender;
     }
 
-    public UpdateMemberRequest(String name, String lastname, String phone) {
+    public UpdateMemberRequest(String name, String lastname, String phone, String gender) {
         this.name = name;
         this.lastname = lastname;
         this.phone = phone;
+        this.gender = gender;
     }
 
     public String getName() {
@@ -55,4 +58,8 @@ public class UpdateMemberRequest {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+
+    public String getGender() { return gender; }
+
+    public void setGender(String gender) { this.gender = gender; }
 }

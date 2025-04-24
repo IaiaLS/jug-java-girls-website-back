@@ -10,18 +10,20 @@ public class MemberResponse {
     private String lastname;
     private String email;
     private String phone;
+    private String gender;
     private LocalDateTime createdAt;
 
     public MemberResponse() {
     }
 
     public MemberResponse(UUID id, String name, String lastname, String email, String phone,
-                          LocalDateTime createdAt) {
+                          String gender, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.lastname = lastname;
         this.email = email;
         this.phone = phone;
+        this.gender = gender;
         this.createdAt = createdAt;
     }
 
@@ -72,4 +74,8 @@ public class MemberResponse {
     public void setId(UUID id) {
         this.id = id;
     }
+
+    public String getGender() { return gender; }
+
+    public void setGender(String gender) { this.gender = gender; }
 }
