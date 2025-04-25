@@ -10,10 +10,14 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/javagirlsjug
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
+  flyway:
+    container_name: flyway
+    image: flyway/flyway:9.22.3
+    command: -url=jdbc:postgresql://db:5432/javagirlsjug -user=postgres -password=postgres -connectRetries=60 migrate
+    volumes:
+      - ./src/main/resources/db/migration:/flyway/sql
     depends_on:
       - db
-    command: ["./wait-for-it.sh", "db:5432", "--", "java", "-jar", "app.jar"]
-
   db:
     image: postgres:15
     ports:
