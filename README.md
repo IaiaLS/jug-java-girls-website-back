@@ -17,6 +17,9 @@ Após clonar o projeto,  entre no diretório do projeto (..\website-back\registr
 
 ```bash
 cd registration
+```
+
+```bash
 mvn clean install
 ```
 
