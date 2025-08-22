@@ -2,8 +2,8 @@ name: Build and Push Docker Image
 
 on:
   push:
-    branches: [ "main" ]
-  workflow_dispatch:
+    branches: [ "main" ]  # ou outra branch
+  workflow_dispatch:       # permite rodar manualmente
 
 jobs:
   build:
@@ -27,7 +27,7 @@ jobs:
       - name: Build and Push Docker image
         uses: docker/build-push-action@v6
         with:
-          context: ./registration
+          context: ./registration     # Pasta onde está seu código
           file: ./registration/Dockerfile
           push: true
           tags: ghcr.io/${{ github.repository_owner }}/registration:latest
