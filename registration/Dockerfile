@@ -8,7 +8,7 @@ WORKDIR /app
 
 RUN mvn clean install -DskipTests
 
-FROM openjdk:21
+FROM amazoncorretto:21-alpine3.20
 
 COPY --from=build  /app/target/*.jar /app/app.jar
 
