@@ -13,6 +13,7 @@ FROM amazoncorretto:21-alpine3.20
 WORKDIR /app
 
 COPY --from=build  /app/target/*.jar /app/app.jar
+COPY src/main/resources/db/migration /flyway/sql
 
 EXPOSE 8080
 

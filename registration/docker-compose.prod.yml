@@ -30,15 +30,15 @@ services:
       retries: 5
 
   flyway:
-    image: flyway/flyway:10.15.2
+    image: ghcr.io/devs-javagirl/registration:latest
     container_name: flyway
+    entrypoint:
+      - flyway
     command: >
-      -url=jdbc:postgresql://db:5432/javagirlsjug
+      -url=jdbc:postgresql://db:5432/${POSTGRES_DB}
       -user=${POSTGRES_USER}
       -password=${POSTGRES_PASSWORD}
-      -connectRetries=60 migrate
-    volumes:
-      - ./db/migration:/flyway/sql
+      migrate
     depends_on:
       db:
         condition: service_healthy
