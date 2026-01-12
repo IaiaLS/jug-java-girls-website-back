@@ -1,19 +1,19 @@
 
 FROM maven:3.9.9 AS build
-
-COPY src /app/src
-COPY pom.xml /app
-
 WORKDIR /app
 
+COPY pom.xml /app
+RUN mvn dependency:go-offline
+
+COPY src /app/src
 RUN mvn clean install -DskipTests
 
 FROM amazoncorretto:21-alpine3.20
 
-COPY --from=build  /app/target/*.jar /app/app.jar
-
 WORKDIR /app
+
+COPY --from=build  /app/target/*.jar /app/app.jar
 
 EXPOSE 8080
 
-CMD ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
