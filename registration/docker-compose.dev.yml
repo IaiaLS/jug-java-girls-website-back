@@ -3,23 +3,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    container_name: registration_app_dev
     ports:
       - "8080:8080"
     environment:
       SPRING_PROFILES_ACTIVE: dev
-    depends_on:
-      db:
-        condition: service_healthy
-
-  flyway:
-    image: flyway/flyway:10.15.2
-    command: >
-      -url=jdbc:postgresql://db:5432/javagirlsjug
-      -user=postgres
-      -password=postgres
-      -connectRetries=60 migrate
-    volumes:
-      - ./db/migration:/flyway/sql
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/javagirlsjug
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     depends_on:
       db:
         condition: service_healthy
