@@ -35,7 +35,10 @@ Se não estiver instalado, proceder com a instalação, caso contrário vá para
     sudo systemctl start docker
     sudo systemctl enable docker
 ```
-
+Ou
+```bash
+    snap install docker 
+```
 #### 4. Instalar Docker Compose
 
 Verificar
@@ -54,6 +57,17 @@ Se não estiver instalado, proceder com a instalação, caso contrário vá para
 ```
 
 #### 5. Permitir uso do Docker sem sudo
+Verificar se Grupo docker existe
+```bash
+    getent group docker
+```
+❌ Se não aparecer nada: → O grupo não existe  
+
+Criar o grupo docker manualmente, caso não exista
+```bash
+    groupadd docker
+```
+Adicionar o usuário ao grupo docker  
 ```bash
     usermod -aG docker api_user
 ```
@@ -102,19 +116,19 @@ Copie uma única vez para o diretório criado para fazer o primeiro deploy manua
 ** No repositório → Settings → Secrets → Actions crie:
 
 	
-| Nome                       | Valor 2                                   |
-|:---------------------------|:------------------------------------------|
-| VPS_HOST	                  | IP_DO_VPS                                 | 
-| VPS_USER	                  | usuario                                   | 
-| VPS_SSH_KEY                | chave privada inteira                     | 
-| VPS_PATH	                  | /home/usuario/apps/java-app               | 
-| GHCR_TOKEN **              | github_ ...                               | 
-| GHCR_USERNAME              | seu usuário GitHub                        | 
-| POSTGRES_DB                | nome do banco                             | 
-| POSTGRES_PASSWORD          | senha do banco                            | 
-| POSTGRES_USER              | usuário do banco                          | 
-| SPRING_DATASOURCE_PASSWORD | senha do banco                            | 
-| SPRING_DATASOURCE_USERNAME | usuário do banco                          | 
+| Nome                       | Valor 2                                  |
+|:---------------------------|:-----------------------------------------|
+| VPS_HOST	                  | IP_DO_VPS                                | 
+| VPS_USER	                  | usuario                                  | 
+| VPS_SSH_KEY                | chave privada inteira                    | 
+| VPS_PATH	                  | /home/usuario/apps/java-app              | 
+| GHCR_TOKEN **              | ghp_ ...                                 | 
+| GHCR_USERNAME              | seu usuário GitHub                       | 
+| POSTGRES_DB                | nome do banco                            | 
+| POSTGRES_PASSWORD          | senha do banco                           | 
+| POSTGRES_USER              | usuário do banco                         | 
+| SPRING_DATASOURCE_PASSWORD | senha do banco                           | 
+| SPRING_DATASOURCE_USERNAME | usuário do banco                         | 
 
 
 ** Para GHCR_TOKEN vá em Settings → Developer settings → Personal access tokens → Tokens (Classic)  
