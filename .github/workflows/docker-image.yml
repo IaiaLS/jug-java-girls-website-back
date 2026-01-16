@@ -3,6 +3,8 @@ name: Build, Push Docker Image e Deploy na VPS
 on:
   push:
     branches: [ "main", "cicd" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:  # permite rodar manualmente
 
 jobs:
