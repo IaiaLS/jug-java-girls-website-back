@@ -112,4 +112,9 @@ public class MemberController {
         }
         return new ResponseEntity(HttpStatus.BAD_REQUEST);
     }
+
+    @GetMapping( value = "/hello")
+    public ResponseEntity<String> helloWorld(){
+        return ResponseEntity.ok("Hello World!");
+    }
 }

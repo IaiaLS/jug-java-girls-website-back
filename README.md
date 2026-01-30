@@ -2,7 +2,7 @@
 
 Este projeto é uma API simples para gerenciar membros do JavaGirlsJug. Siga as instruções abaixo para rodar o projeto localmente utilizando Maven e Docker.
 
-## Passos para rodar o projeto
+## Passos para rodar o projeto localmente
 ##### Antes de tudo, é premissa ter as ferramentas básicas já instaladas na máquina para que o projeto rode com sucesso:
 
 a) Maven
@@ -24,13 +24,23 @@ mvn clean install
 ```
 
 O arquivo .jar será gerado dentro da pasta target.
+### 3. Crie um arquivo .env
+Crie um arquivo .env na pasta registration e defina as variáveis de ambiente conforme o exemplo abaixo:
+```
+POSTGRES_DB=javagirlsjug
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
 
-### 3. Suba o Docker
+SPRING_DATASOURCE_USERNAME=postgres
+SPRING_DATASOURCE_PASSWORD=postgres
+```
+
+### 4. Suba o Docker
 
 a) Utilize o seguinte comando para gerar a imagem e subir o container:
 
 ```bash
-docker-compose up --build -d
+docker-compose -f docker-compose.yml -f docker-compose.dev.yml up --build -d
 ```
 
 A aplicação estará rodando na URL http://localhost:8080.
